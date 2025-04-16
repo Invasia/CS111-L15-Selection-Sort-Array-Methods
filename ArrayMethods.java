@@ -1,8 +1,8 @@
 /********************************************
-*	AUTHOR:	<name>
-* COLLABORATORS: <names>
+*	AUTHOR:	JANELLE YAMBAO
+* COLLABORATORS: RECIEVED HELP FROM DISCORD
 *	COURSE:	CS 111 Intro to CS I - Java
-*	LAST MODIFIED: <date>
+*	LAST MODIFIED: 16 APRIL 2025
 ********************************************/
 
 /********************************************
@@ -12,7 +12,14 @@
 *	Collection of useful methods for int arrays.
 *********************************************
 *	ALGORITHM:
-*	TODO: <Pseudocode for selection sort here>
+* FOR i = 0 to array.length - 1
+*   SET minIndex = CALL indexOfMin(array, i)
+*
+*   IF minIndex != i
+*     CALL swap (array, i, minIndex)
+*   END IF
+* END FOR
+*
 *********************************************
 
 /* UML CLASS DIAGRAM:
@@ -30,34 +37,73 @@ ArrayMethods
 
 public class ArrayMethods
 {
-  /**DESCRIPTION: */
+  /**DESCRIPTION: Returns the array as a String to output something like { 1, 2, 3 } */
   public static String arrayString(int[] a)
   {
-    return ""; //STUB to keep compiler happy
+    String result = "{ ";
+
+    for(int i = 0; i < a.length; i++)
+    {
+      result += a[i];
+
+      if(i < a.length - 1)
+      {
+        result += ", ";
+      }
+    }
+
+    result += " }";
+    return result;
+
   }
   
-  /**DESCRIPTION: */
+  /**DESCRIPTION: Swaps values at indexes a and b in the array */
   public static void swap(int[] array, int a, int b)
   {
-  
+    int temp = array[a];
+    array[a] = array[b];
+    array[b] = temp;
   }
 	
-	/**DESCRIPTION: */
+	/**DESCRIPTION: Returns index of smallest value */
   public static int indexOfMin(int[] array, int startIndex)
   {
-    return 0; //STUB to keep compiler happy
+    int minIndex = startIndex;
+
+    for(int i = startIndex + 1; i < array.length; i++)
+    {
+      if(array[i] < array[minIndex])
+      {
+        minIndex = i;
+      }
+    }
+
+    return minIndex;
   }
 
-	/**DESCRIPTION: */
+	/**DESCRIPTION: Reverses array in place using swap() */
   public static void reverse(int[] array)
   {
-
+    for(int i = 0; i < array.length / 2; i++)
+    {
+      int oppositeIndex = array.length - 1 - i;
+      swap(array, i, oppositeIndex);
+    }
   }
 
-	/**DESCRIPTION: */
+	/**DESCRIPTION: Sorts the array using selection sort by ascending order*/
   public static void selectionSort(int[] array)
   {
+    for(int i = 0; i < array.length - 1; i++)
+    {
+      int minIndex = indexOfMin(array, i);
 
+      if(minIndex != i);
+      {
+        swap(array, i, minIndex);
+      }
+    }
   }
 
 }
+
